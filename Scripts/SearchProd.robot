@@ -1,7 +1,7 @@
 *** Settings ***
 Library    SeleniumLibrary
 Resource   ../Locators/HomePg.txt
-Resource    ../Keywords/HomePgKeywords.robot
+Resource   ../Keywords/SearchPgKeywords.robot
 
 *** Test Cases ***
 User Should Be Able To Search For FACEWASH Product On Amazon

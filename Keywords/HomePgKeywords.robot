@@ -4,24 +4,34 @@ Resource   ../Locators/HomePg.txt
 Library    SeleniumLibrary
 
 *** Keywords ***
-# Keyword to open Amazon website
 
-Open Amazon Website and Search For Product
-    # Print log message to indicate browser is opening
+
+Verify User opens Amazon website
     Log    Opening Amazon website in Chrome browser
-    # Open Chrome browser and navigate to Amazon home page
     Open Browser    https://www.amazon.com/    chrome
-    # Wait for page to load completely
-    Wait until element is visible    ${SEARCH_INPUT_FIELD}
-    # Print success message
-    Log     Search bar is visible on the page
+    Maximize Browser Window
+    Wait until element is visible    ${SEARCH_INPUT_FIELD}    timeout=10s
+    Log    Search bar is visible on the page
+
+Verify when User enters PRODUCT NAME in search field
+    Log    Entering product name: ${PRODUCT_NAME}
     Click element    ${SEARCH_INPUT_FIELD}
     Clear element text    ${SEARCH_INPUT_FIELD}
-    Input text    ${SEARCH_INPUT_FIELD}    FACEWASH
-    Sleep    2
+    Input text    ${SEARCH_INPUT_FIELD}    ${PRODUCT_NAME}
+    Log    Product PRODUCT NAME entered in search field successfully
+
+Verify user clicks search button
+    Log    Clicking search button to perform search
+    Sleep    1s
     Click element    ${SEARCH_BUTTON}
-    Sleep    5
-    Log    Item search successfully
+    Sleep    3s
+    Log    Search button clicked successfully
+
+Verify search results should display PRODUCT NAME products
+    Log    Verifying search results are displayed
+    Wait until page contains    ${PRODUCT_NAME}    timeout=10s
+    Log    Search results page is displayed with PRODUCT_NAME products
+    Log    PRODUCT NAME search completed successfully
 
 
 

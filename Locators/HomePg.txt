@@ -1,0 +1,7 @@
+*** Settings ***
+# Amazon Home Page Locators
+
+*** Variables ***
+# Main Navigation Elements
+${SEARCH_INPUT_FIELD}               //input[@id='twotabsearchtextbox']
+${SEARCH_BUTTON}                    //input[@id='nav-search-submit-button']

@@ -4,24 +4,25 @@ Resource   ../Locators/HomePg.txt
 Library    SeleniumLibrary
 
 *** Keywords ***
-# Keyword to open Amazon website
+# BDD Given-When-Then Keywords for Amazon Product Search
 
-Open Amazon Website and Search For Product
-    # Print log message to indicate browser is opening
-    Log    Opening Amazon website in Chrome browser
-    # Open Chrome browser and navigate to Amazon home page
+User opens Amazon website
     Open Browser    https://www.amazon.com/    chrome
-    # Wait for page to load completely
+    Maximize Browser Window
     Wait until element is visible    ${SEARCH_INPUT_FIELD}
-    # Print success message
-    Log     Search bar is visible on the page
+
+User enters "${PRODUCT_NAME}" in search field
     Click element    ${SEARCH_INPUT_FIELD}
     Clear element text    ${SEARCH_INPUT_FIELD}
-    Input text    ${SEARCH_INPUT_FIELD}    FACEWASH
-    Sleep    2
-    Click element    ${SEARCH_BUTTON}
-    Sleep    5
-    Log    Item search successfully
+    Input text    ${SEARCH_INPUT_FIELD}    ${PRODUCT_NAME}
 
+
+User clicks search button
+    Sleep    1s
+    Click element    ${SEARCH_BUTTON}
+    Sleep    3s
+
+Search results should display "${PRODUCT_NAME}" products
+    Wait until page contains    ${PRODUCT_NAME}    timeout=10s
 
 
